@@ -1,0 +1,26 @@
+
+package com.generated.tests;
+
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.Test;
+import static io.restassured.RestAssured.*;
+import static org.hamcrest.Matchers.*;
+
+public class {{className}} {
+
+    static {
+        // Uses OpenAPI server[0].url if present, otherwise http://localhost:8080
+        RestAssured.baseURI = System.getProperty("baseUrl", "{{baseUrl}}");
+    }
+
+    {{#each operations}}
+    @Test
+    public void {{methodName}}_{{httpMethod}}() {
+        given()
+        .when()
+            .{{httpMethodLower}}("{{path}}")
+        .then()
+            .statusCode({{expectedStatus}});
+    }
+    {{/each}}
+}
